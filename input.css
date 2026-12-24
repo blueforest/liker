@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme {--color-brand:#E4002B;--color-ocean:#4368DF;--color-warm:#F8F7F3;--font-sans:"Manrope","Helvetica Neue",Arial,sans-serif}
+
+@layer components {
+  .hero-left > ul {
+    @apply mt-4 list-disc space-y-2 pl-5 text-lg leading-relaxed text-[#545454] marker:text-brand;
+  }
+}

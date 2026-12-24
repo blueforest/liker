@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"build":"node build.cjs","dev":"node dev.cjs"},"devDependencies":{"tailwindcss":"4.1.11"}}
