@@ -196,4 +196,32 @@ td,th{font-size:13px;padding:12px 7px}
  .tools{gap:5px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+/* Catalog and OEM video controls */
+#products .motor h3{position:relative;width:100%;padding-right:42px}
+#products .motor h3 .video-play,#oem .video-play{
+ position:absolute;display:grid;place-items:center;width:34px;height:34px;
+ border-radius:50%;right:0;top:0;
+}
+#products .motor h3 .video-play{background:#fff0f3;color:var(--color-brand)}
+#products .motor h3 .video-play:hover{background:var(--color-brand);color:#fff}
+@media(min-width:960px){
+ .rows #products .motor h3 .video-play{top:50%;transform:translateY(-50%)}
+}
+#oem{background:#fff}
+#oem p{font-size:18px;max-width:475px;margin:22px 0 30px}
+#oem .assembly{position:relative}
+#oem .video-play{width:72px;height:72px;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:var(--color-brand);box-shadow:0 4px 24px #0003}
+#oem .video-play svg{width:36px;height:36px}
+#oem .video-play:hover{background:var(--color-brand);color:white}
+#motorVideo{margin:auto;width:80vw;height:auto;padding:0;border-radius:18px;background:white}
+#motorVideo::backdrop{background:#080e19ba}
+.video-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
+#videoPlayer{width:100%;aspect-ratio:9/16;max-height:calc(100dvh - 132px);background:black}
+#videoPlayer iframe{width:100%;height:100%;border:0}
+#watchYouTube{display:block;text-align:center;padding:11px;font-size:14px;color:#b80026}
+@media(max-width:767px){#oem p{font-size:16px}}
+@media(orientation:landscape) and (max-height:540px){
+ #videoPlayer{aspect-ratio:auto;height:calc(100dvh - 120px)}
+}
 }

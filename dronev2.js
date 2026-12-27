@@ -66,7 +66,7 @@ function updateTray(){
  }
 }
 for(const m of models){
- m.el.querySelectorAll('button').forEach(btn=>btn.onclick=()=>panel([m]))
+ m.el.querySelectorAll('.visual > button, .specLink').forEach(btn=>btn.onclick=()=>panel([m]))
  m.el.querySelector('input').onchange=e=>{
   if(e.target.checked)chosen.add(m.id)
   else chosen.delete(m.id)
@@ -75,6 +75,46 @@ for(const m of models){
 }
 $('clear').onclick=()=>{chosen.clear();updateTray()}
 $('compare').onclick=()=>panel([...chosen].map(find))
+// Each play button owns its YouTube URL, independent of sorting and view mode.
+const videoDialog=$('motorVideo')
+function youtubeId(value){
+ try {
+  const url=new URL(value)
+  const id=url.hostname==='youtu.be' ? url.pathname.slice(1)
+   : /^(www\.|m\.)?youtube\.com$/.test(url.hostname)
+    ? url.searchParams.get('v') || url.pathname.match(/^\/(?:shorts|embed)\/([^/]+)/)?.[1] : ''
+  return /^[A-Za-z0-9_-]{11}$/.test(id || '') ? id : null
+ } catch {return null}
+}
+for(const button of document.querySelectorAll('.video-play')){
+ const id=youtubeId(button.dataset.videoUrl)
+ if(!id){button.hidden=true;continue}
+ button.onclick=()=>{
+  const model=button.closest('.motor')?.dataset.id
+  const title=model ? model+' motor' : 'Custom drone motor'
+  $('videoTitle').textContent=title
+  $('watchYouTube').href='https://www.youtube.com/watch?v='+id
+  const frame=document.createElement('iframe')
+  frame.title=title+' video'
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+  frame.allowFullscreen=true
+  frame.referrerPolicy='strict-origin-when-cross-origin'
+  frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0'
+  $('videoPlayer').replaceChildren(frame)
+  videoDialog.showModal()
+ }
+}
+function closeVideo(){
+ $('videoPlayer').replaceChildren()
+ videoDialog.close()
+}
+$('closeVideo').onclick=closeVideo
+videoDialog.addEventListener('close',()=>{if(!videoDialog.open)$('videoPlayer').replaceChildren()})
+videoDialog.onclick=e=>{
+ if(e.target!==videoDialog)return
+ const r=videoDialog.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeVideo()
+}
 const modal=$('panel')
 $('dismiss').onclick=()=>modal.close()
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
