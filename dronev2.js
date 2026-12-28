@@ -145,18 +145,7 @@ const inquiry=$('inquiry')
 const body=()=>[...new FormData(inquiry)].map(([key,v])=>key+': '+v.trim()).join('\n')
 inquiry.onsubmit=e=>{
  e.preventDefault()
- $('status').textContent='Send the draft in your email app. If it does not open, copy your inquiry and email lijincai@liqimotor.com.'
  window.location.href='mailto:lijincai@liqimotor.com?subject=Drone%20motor%20inquiry&body='+encodeURIComponent(body())
-}
-$('copy').onclick=async()=>{
- if(!inquiry.reportValidity())return
- try{await navigator.clipboard.writeText(body());$('status').textContent='Copied. Send your inquiry to lijincai@liqimotor.com.'}
- catch{
-  const field=document.createElement('textarea')
-  field.readOnly=true;field.value=body();field.rows=6
-  $('status').textContent='Copy the text below and send it to lijincai@liqimotor.com.'
-  $('status').append(field);field.select()
- }
 }
 updateTray()
 })()

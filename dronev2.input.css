@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@theme {--color-brand:#e4002b;--color-ocean:#4368df;--color-warm:#f8f7f3;--font-sans:"Helvetica Neue",Arial,sans-serif}
+@theme {--color-brand:#e4002b;--color-warm:#f8f7f3;--font-sans:"Helvetica Neue",Arial,sans-serif}
 @layer components{
 html{scroll-padding-top:78px;scroll-behavior:smooth}
 body{color:#191d22;font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
@@ -16,8 +16,7 @@ a,button{transition:color .2s,background .2s,border-color .2s}
 .red{background:var(--color-brand);color:white}
 .red:hover{background:#bd0028}
 .outline-btn{border:1px solid #26292c}
-.light{background:white;color:#1b1f26}
-.outline-btn:hover,.round:hover,.light:hover{background:#191d22;color:white;border-color:#191d22}
+.outline-btn:hover,.round:hover{background:#191d22;color:white;border-color:#191d22}
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eaeaea;z-index:10}
 header .shell{height:76px}
 .logo{width:142px}
@@ -34,11 +33,12 @@ h1{font-size:clamp(54px,5.65vw,78px);line-height:1.01;margin:24px 0}
 h1 span,h2 span{color:var(--color-brand)}
 h2{font-size:clamp(36px,3.55vw,50px);margin-top:14px}
 h3{font-size:25px;letter-spacing:-.035em}
-.blue p,#about p{font-size:18px;max-width:475px}
+#quote p,#about p{font-size:18px;max-width:475px}
 .intro > ul {
     @apply mt-4 mb-8 list-disc space-y-2 pl-5 text-lg leading-relaxed text-[#545454] marker:text-brand;
   }
 .marks{margin-top:26px}
+.marks img{width:30px;height:30px;object-fit:contain}
 .showcase{background:radial-gradient(ellipse at 47% 43%,#fff 12%,#f5f6f7 75%,#f0f1f2);border-radius:24px;position:relative;overflow:hidden}
 .drawing{height:clamp(380px,34vw,465px);position:relative}
 .rings,#heroMotor{position:absolute;top:4%;left:50%;height:98%;width:96%;transform:translateX(-50%);object-fit:contain}
@@ -52,7 +52,8 @@ h3{font-size:25px;letter-spacing:-.035em}
 #heroDetail{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:650}
 #heroDetail svg{width:16px;transform:rotate(-45deg)}
 #prev svg{transform:rotate(180deg)}
-.catalog,.warm{background:var(--color-warm)}
+main > section{background:#fff}
+main > section:nth-of-type(even),footer{background:var(--color-warm)}
 .catalog{padding-top:64px}
 .heading{margin:14px 0 30px}
 .heading h2{margin:0}
@@ -97,11 +98,8 @@ h3{font-size:25px;letter-spacing:-.035em}
 .rows dd{font-size:14px}
 }
 .footnote{font-size:13px;margin-top:24px}
-.blue{background:var(--color-ocean);color:white}
-.blue .kicker:before{background:white}
-.blue h2 span{color:white}body:has(#tray:not([hidden])) footer{padding-bottom:110px}
-.blue p,#about p{margin:22px 0 30px}
-.blue p{color:white}
+body:has(#tray:not([hidden])) footer{padding-bottom:110px}
+#quote p,#about p{margin:22px 0 30px}
 .assembly img,.application img{width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:18px}
 .application img{aspect-ratio:1.4;transition:.4s}
 .application div{border-radius:18px;overflow:hidden;background:#f4f4f4}
@@ -118,7 +116,6 @@ details p{margin-bottom:23px}
 .contacts{display:grid;gap:12px}
 .contacts a{display:flex;align-items:center;gap:12px;width:fit-content}
 .contacts a:hover{text-decoration:underline}
-#inquiry output{font-size:14px}
 footer{padding:60px 0;font-size:15px}
 footer address{font-style:normal;max-width:370px;margin-top:16px}
 footer strong,footer a{display:block;margin-bottom:10px}
@@ -168,9 +165,9 @@ header .btn{min-height:38px;padding:0 14px;font-size:13px;gap:6px}
 .hero{grid-template-columns:1fr;padding:40px 0 30px;gap:26px}
 h1{font-size:min(12.3vw,64px);margin:18px 0}
 .kicker{font-size:10px;letter-spacing:.1em}
-.blue p,#about p{font-size:16px}
+#quote p,#about p{font-size:16px}
 .btn{font-size:13px;padding:0 17px;gap:8px}
-.marks{margin-top:19px}.marks img{width:34px}
+.marks{margin-top:19px}
 .drawing{height:min(80vw,380px)}
 .rail{padding:12px 15px}.rail .round{width:34px;min-height:34px}
 #number{font-size:10px}
@@ -208,7 +205,6 @@ td,th{font-size:13px;padding:12px 7px}
 @media(min-width:960px){
  .rows #products .motor h3 .video-play{top:50%;transform:translateY(-50%)}
 }
-#oem{background:#fff}
 #oem p{font-size:18px;max-width:475px;margin:22px 0 30px}
 #oem .assembly{position:relative}
 #oem .video-play{width:72px;height:72px;top:50%;left:50%;transform:translate(-50%,-50%);background:white;color:var(--color-brand);box-shadow:0 4px 24px #0003}
